@@ -454,7 +454,7 @@ PokemonSprite.prototype.afterMove = function() {
     this.$el.add(this.$sub).promise().done(() => {
         if (!this.$sub || !this.$el) return;
         this.$el.animate(this.scene.pos({
-            x: this.behindx(200),
+            x: this.behindx(300),
             y: this.y,
             z: this.z,
         }, this.sp), 10 * frame);
@@ -470,7 +470,7 @@ PokemonSprite.prototype.animReset = function() {
         this.$el.stop(true, false);
         this.$sub.stop(true, false);
         this.$el.css(this.scene.pos({
-            x: this.behindx(200),
+            x: this.behindx(300),
             y: this.y,
             z: this.z,
             opacity: 1,
