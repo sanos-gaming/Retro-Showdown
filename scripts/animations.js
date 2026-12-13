@@ -120,6 +120,7 @@ BattleScene.prototype.backgroundEffect = function(bg, duration, opacity = 1, del
 //Changed to correspond to the gen 3 animations
 PokemonSprite.prototype.animSummon = function(pokemon, slot, instant){
     if (!this.scene.animating) return;
+       
     this.scene.$sprites[+this.isFrontSprite].append(this.$el);
     this.recalculatePos(slot);
 
@@ -131,10 +132,12 @@ PokemonSprite.prototype.animSummon = function(pokemon, slot, instant){
         if (pokemon.hasVolatile('substitute')) this.animSub(true);
         return;
     }
-    if (this.cryurl) {
-        BattleSound.playEffect(this.cryurl);
-    }
-
+    setTimeout(()=>{
+        BattleSound.customSound(sourceURL + "fx/sfx/battle_switch.mp3", 33/frame)
+        if (this.cryurl) {
+            setTimeout(()=>{BattleSound.playEffect(this.cryurl)}, 400)//duration of the switch sound
+        }
+    }, this.scene.timeOffset) 
     this.resetStatbar(pokemon, true);
     this.scene.updateSidebar(pokemon.side);
     this.$statbar.css({
@@ -241,6 +244,7 @@ PokemonSprite.prototype.animUnsummon = function(pokemon, instant = false) {
         }
         return;
     }
+    BattleSound.customSound(sourceURL + "fx/sfx/battle_switch.mp3", 33/frame)   
 
     var tint = Object.create(Object.getPrototypeOf(this));
     Object.assign(tint, this);
@@ -292,12 +296,14 @@ PokemonSprite.prototype.animFaint = function (pokemon) {
         }
         return;
     }
+    
     this.updateStatbar(pokemon, false, true);
     this.scene.updateSidebar(pokemon.side);
     if (this.cryurl) {
-        BattleSound.playEffect(this.cryurl);
+        BattleSound.playEffect(this.cryurl) //duration of the faint sound
     }
-    this.anim({
+    setTimeout(()=>{BattleSound.customSound(sourceURL + "fx/sfx/battle_faint.mp3", 33/frame)}, this.cryurl ? BattleSound.getSound(this.cryurl).duration*1000:0)
+    this.delay(this.cryurl ? BattleSound.getSound(this.cryurl).duration*1000:0).anim({
         y: this.y - 150,
         time: 5*frame
     }, 'linear')
@@ -350,6 +356,7 @@ PokemonSprite.prototype.animSub = function(instant, noAnim) {
         mod: this.scene.mod,
     });
     this.subsp = subsp;
+    BattleSound.customSound(sourceURL + "fx/sfx/others_substitute.mp3", 33/frame)
     this.$sub = $('<img src="' + subsp.url + '" style="display:block;opacity:0;position:absolute"' + (subsp.pixelated ? ' class="pixelated"' : '') + ' />');
     this.scene.$spritesFront[+this.isFrontSprite].append(this.$sub);
     this.isSubActive = true;
@@ -400,7 +407,7 @@ PokemonSprite.prototype.animSub = function(instant, noAnim) {
         y: this.y,
         z: this.z,
     }, subsp, "accel"), 6 * frame);
-    this.scene.waitFor(this.$sub);
+    this.scene.wait(45 * frame);
 }
 PokemonSprite.prototype.animSubFade = function(instant) {
     if (!this.$sub || !this.scene.animating) return;
@@ -490,7 +497,67 @@ PokemonSprite.prototype.animReset = function() {
     }
 }
 
+BattleScene.prototype.damageAnim = function(pokemon, damage) {
+    if (!this.animating) return;
+    if (!pokemon.sprite.$statbar) return;
 
+    let $hp = pokemon.sprite.$statbar.find('.hpbar');
+    let w = Math.round((pokemon.hp / pokemon.maxhp) * 48 ) * $hp[0].dataset.pixWidth
+    if (pokemon.hp == pokemon.maxhp) w = $hp[0].dataset.maxWidth
+
+    if (damage === '100%' && pokemon.hp > 0) damage = '99%';
+    if (playDmgEffect)  
+    {  
+        if (damage.slice(0,-1)<15) BattleSound.customSound(sourceURL + "fx/sfx/hit_weak.mp3", 33/frame)
+        else if (damage.slice(0,-1)<56) BattleSound.customSound(sourceURL + "fx/sfx/hit_normal.mp3", 33/frame)
+        else BattleSound.customSound(sourceURL + "fx/sfx/hit_strong.mp3", 33/frame)
+        blink(pokemon.sprite)
+    }
+    playDmgEffect = true
+
+    callback = () => {pokemon.sprite.updateStatbar(pokemon, true)}
+    callback1 = () => {pokemon.sprite.updateHPText(pokemon);}
+
+    $('<div></div>').animate({width:0}, 17*frame,callback1) //change the text after blinking
+    
+    $hp.delay(17 * frame).animate({
+        width: w, /////////////////////////////////////////////////////ADD EXCEPTIONS!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        'border-right-width': w ? 1 : 0,
+    }, damage.slice(0,-1)*0.48 * frame, callback);
+    this.resultAnim(pokemon, this.battle.hardcoreMode ? 'Damage' : `&minus;${damage}`, 'bad',false);
+    pokemon.sprite.scene.wait((17 + damage.slice(0,-1)*0.48) * frame)
+}
+BattleScene.prototype.healAnim = function(pokemon, damage) {
+    if (!this.animating) return;
+    if (!pokemon.sprite.$statbar) return;
+    pokemon.sprite.updateHPText(pokemon);
+
+    let $hp = pokemon.sprite.$statbar.find('.hpbar');
+    let w = Math.round((pokemon.hp / pokemon.maxhp) * 48 ) * $hp[0].dataset.pixWidth
+    if (pokemon.hp == pokemon.maxhp) w = $hp[0].dataset.maxWidth
+
+    if (damage === '100%' && pokemon.hp > 0) damage = '99%';
+    
+    
+
+    callback = () => {pokemon.sprite.updateStatbar(pokemon, true)}
+    console.log(playHealEffect)
+    if (playHealEffect){
+        BattleSound.customSound(sourceURL + "fx/sfx/others_heal.mp3", 33/frame)
+        healEffect(pokemon.sprite.scene ,pokemon.sprite, 0)
+        $hp.delay(23 * frame).animate({
+            width: w,
+            'border-right-width': w ? 1 : 0,
+        }, damage.slice(0,-1)*0.48 * frame, callback);
+        this.resultAnim(pokemon, this.battle.hardcoreMode ? 'Heal' : `+${damage}`, 'good',false);
+        pokemon.sprite.scene.wait((17 + damage.slice(0,-1)*0.48) * frame)
+    }
+    else {
+        this.resultAnim(pokemon, this.battle.hardcoreMode ? 'Heal' : `+${damage}`, 'good',false)
+        pokemon.sprite.updateStatbar(pokemon)
+    }
+    playHealEffect = true
+}
 
 
 
@@ -505,37 +572,52 @@ PokemonSprite.prototype.animReset = function() {
 
 
 //added a check to play animations alongside some indicators such as damage, heal, etc
-RESULTANIM = undefined
-try{RESULTANIM = BattleScene.prototype.resultAnim}catch{console.error('Function resultAnim not found')}
-if (RESULTANIM){
-    BattleScene.prototype.resultAnim = function (pokemon, result, type) {  //This shows the pop up when something happens (damage, heal, boost, ...)
-        console.log("result: ", result, type)
+BattleScene.prototype.resultAnim = function (pokemon, result, type, doUpdateStatbar = true) {
+    if (!this.animating) return;
+    console.log("result: ", result, type)
 
-        var directAttackMessages = Array.from(["used <strong>", `${pokemon.name} lost ${result.slice("&minus;")} of its health!`, "It's not very effective...", "A critical hit!", "It's super effective!"]) //all the chat messages that can happen before a damage by an attack
-        console.log(Boolean(result.includes('&times;&nbsp;') & type!='neutral'),(result.includes('&times;&nbsp;') & type!='neutral'))
+    var directAttackMessages = Array.from(["used <strong>", `${pokemon.name} lost ${result.slice("&minus;")} of its health!`, "It's not very effective...", "A critical hit!", "It's super effective!"]) //all the chat messages that can happen before a damage by an attack
 
-        //This is an attemt at making subs blink on hit
-        // var subHitMessages = Array.from(["Damage", "Super-effective", "Faded", "Resisted"])
-        // if (subHitMessages.includes(result) & pokemon.sprite.$sub) console.log(pokemon); blink(pokemon.sprite.$sub); 
-        
-        switch (true){
-            case result=='Focusing':
-                this.runMoveAnim('focuspunchcharge',[pokemon])
-                return;
-            case Boolean(/&minus;[0-9]*%/.test(result) & directAttackMessages.some(test => this.log.innerElem.lastChild.innerHTML.includes(test))):
-                blink(pokemon.sprite);
-                break
-            case Boolean(result.includes('&times;&nbsp;') & type!='neutral'):
-                this.runStatusAnim("statChange", [pokemon, {sprite: type=="good"? 1 : -1}])
-                break
-        }
-        RESULTANIM.apply(this,arguments)
+    //This is an attemt at making subs blink on hit
+    // var subHitMessages = Array.from(["Damage", "Super-effective", "Faded", "Resisted"])
+    // if (subHitMessages.includes(result) & pokemon.sprite.$sub) console.log(pokemon); blink(pokemon.sprite.$sub); 
+    
+    switch (true){
+        case result=='Focusing':
+            this.runMoveAnim('focuspunchcharge',[pokemon])
+            return;
+        case Boolean(/&minus;[0-9]*%/.test(result) & directAttackMessages.some(test => this.log.innerElem.lastChild.innerHTML.includes(test))):
+            // blink(pokemon.sprite);
+            break
+        case Boolean(result.includes('&times;&nbsp;') & type!='neutral'):
+            this.runStatusAnim("statChange", [pokemon, {sprite: type=="good"? 1 : -1}])
+            break
     }
+
+    let $effect = $('<div class="result ' + type + 'result"><strong>' + result + '</strong></div>');
+    this.$fx.append($effect);
+    $effect.delay(this.timeOffset).css({
+        display: 'block',
+        opacity: 0,
+        top: pokemon.sprite.top - 5,
+        left: pokemon.sprite.left - 75,
+    }).animate({
+        opacity: 1,
+    }, 1);
+    $effect.animate({
+        opacity: 0,
+        top: pokemon.sprite.top - 65,
+    }, 1000, 'swing');
+    this.wait(this.acceleration < 2 ? 350 : 250);
+    if (doUpdateStatbar) pokemon.sprite.updateStatbar(pokemon);
+    if (this.acceleration < 3) this.waitFor($effect);
 }
+
 
 //status effect gen 3 animations
 BattleStatusAnims.brn = {
     anim(scene,[attacker]){
+        BattleSound.customSound(sourceURL + "fx/sfx/status_burned.mp3", 33/frame)
         for (var t=0;t<3;t++){
             scene.showEffect("g3_burn1",{
                 x: attacker.x - 40,
@@ -573,17 +655,21 @@ BattleStatusAnims.brn = {
                 z: attacker.z,
                 time: (12 + 6 * t) * frame
             },{x: attacker.x + 30, time: (14 + 6 * t) * frame},"","",{imageRendering: "pixelated", zIndex: attacker.z==0?8:3}).animate({opacity: 0}, 0)
+
+            playDmgEffect = false
         }
     }
 }
 BattleStatusAnims.par = {
     anim(scene, [attacker]){
+        BattleSound.customSound(sourceURL + "fx/sfx/status_paralyzed.mp3", 33/frame)
         electricEffect(scene,attacker,0)
         for (var i = 0; i<5; i++) attacker.anim({x: attacker.x + 5, time: frame}).anim({x: attacker.x, time: frame})
     }
 }
 BattleStatusAnims.psn = {
     anim(scene,[attacker]){
+        BattleSound.customSound(sourceURL + "fx/sfx/status_poisoned.mp3", 33/frame)
         tintedDef = animTint(181,attacker.$el,scene)
         var attacker2 = Object.create(Object.getPrototypeOf(attacker));
         Object.assign(attacker2, attacker);
@@ -600,10 +686,13 @@ BattleStatusAnims.psn = {
         attacker2.anim({x: attacker2.x + 5, time: frame, opacity: 0.6}).anim({x: attacker2.x, time: frame, opacity: 0.4}).delay(frame)
         attacker2.anim({x: attacker2.x + 5, time: frame, opacity: 0.4}).anim({x: attacker2.x, time: frame, opacity: 0.2}).delay(frame)
         attacker2.anim({x: attacker2.x + 5, time: frame, opacity: 0.2}).anim({x: attacker2.x, time: frame, opacity: 0}).delay(frame)
+
+        playDmgEffect = false
     }
 }
 BattleStatusAnims.slp = {
     anim(scene, [attacker]){
+        BattleSound.customSound(sourceURL + "fx/sfx/status_sleep.mp3", 33/frame)
         scene.showEffect("g3_z",{
             x: attacker.x,
             y: attacker.y + (attacker.z==200?15:0) + 10,
@@ -639,6 +728,7 @@ BattleStatusAnims.slp = {
 //canvas stuff writen by chat gpt bc wtf is a canvas
 BattleStatusAnims.statChange = {
     anim(scene, [attacker, direction, type = "Mix"]){ //direction is 1 if good and -1 if bad; type is what stat was changed
+        BattleSound.customSound(`${sourceURL}fx/sfx/stat_${direction==1?'rise':'drop'}.mp3`, frame/33)
         attacker.$statEffectCanv = $(`<canvas class="statEffect"></canvas>`)
         scene.$fx.append(attacker.$statEffectCanv)
         scene.$fx.append(attacker.$statEffect)

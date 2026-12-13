@@ -1020,7 +1020,7 @@ BattleMoveAnims.thunderbolt = {
         tintedBG.animate({filter: "brightness(1)"}, {duration: 0, delay: 41 * frame, fill: "forwards"})
         tintedBG.animate({filter: "brightness(0.5)"}, {duration: 0, delay: 45 * frame, fill: "forwards"})
         tintedBG.animate({filter: "brightness(1)"}, {duration: 4 * frame, delay: (55 + 15)* frame, fill: "forwards"})
-
+        scene.wait(90*frame)
     }
 }
 
@@ -1152,10 +1152,7 @@ BattleEffects.g3_ice2 = {
 BattleMoveAnims.icebeam = {
     anim(scene, [attacker, defender]) {
 
-
         tintedDef = animTint(-181, defender.$el,scene)[0]
-        tintedDef.animate({opacity: 0.6}, {duration: 5 * frame, delay: 13 * frame, fill: "forwards"})
-        tintedDef.animate({opacity: 0}, {duration: 5 * frame, delay: 45 * frame, fill: "forwards"})
 
         var defender2 = Object.create(Object.getPrototypeOf(defender));
         Object.assign(defender2, defender);
@@ -1165,8 +1162,9 @@ BattleMoveAnims.icebeam = {
         defender2.delay(13 * frame)
         for (var i = 0; i<12;i++){
             defender.anim({x: defender.x + 5, time: frame}).anim({x: defender.x, time: frame})
-            defender2.anim({x: defender.x + 5, time: frame}).anim({x: defender.x, time: frame})
+            defender2.anim({x: defender.x + 5, time: frame, opacity: 0.6*Math.min(i/7,1)}).anim({x: defender.x, time: frame, opacity: 0.6*Math.min(i/7,1)})
         }
+        defender2.delay(10 * frame).anim({opacity: 0, time: 16 * frame})
         
         
         scene.$bg[0].animate({filter: "brightness(0.5)"}, {duration: 4 * frame, fill: "forwards"})
@@ -1212,6 +1210,7 @@ BattleMoveAnims.icebeam = {
             }
         }
         iceEffect(scene,defender,37)
+        scene.wait(70 * frame)
     }
 }
 
@@ -1325,21 +1324,21 @@ BattleMoveAnims.meteormash = {
             zIndex: 1
         })
         scene.$bgEffect.append(black_cover)
-        black_cover.animate({opacity: 1},{delay: 10 * frame, duration: 8 * frame, fill: "forwards"})
-        black_cover.animate({opacity: 0},{delay: 18 * frame, duration: 8 * frame, fill: "forwards"})
+        black_cover.animate({opacity: 1},{delay: 3 * frame, duration: 8 * frame, fill: "forwards"})
+        black_cover.animate({opacity: 0},{delay: 11 * frame, duration: 8 * frame, fill: "forwards"})
 
-        black_cover.animate({opacity: 1},{delay: 73 * frame, duration: 8 * frame, fill: "forwards"})
-        black_cover.animate({opacity: 0},{delay: 81 * frame, duration: 8 * frame, fill: "forwards"})
+        black_cover.animate({opacity: 1},{delay: 66 * frame, duration: 8 * frame, fill: "forwards"})
+        black_cover.animate({opacity: 0},{delay: 74 * frame, duration: 8 * frame, fill: "forwards"})
 
         scene.showEffect("g3_star1",{
             x: defender.x + (defender.z == 0 ? 40 : -60),
             y: defender.y + (defender.z == 0 ? 80 : 80),
             z: defender.z,
-            time: (18 + 12) * frame
+            time: (11 + 12) * frame
         },{
             x: defender.x + (defender.z == 0 ? -60 : 90),
             y: defender.y + (defender.z == 0 ? -30 : -20),
-            time: (18 + 22) * frame
+            time: (11 + 22) * frame
         },"linear","fade",{imageRendering: "pixelated", zIndex: 8})
 
 
@@ -1347,11 +1346,11 @@ BattleMoveAnims.meteormash = {
             x: defender.x + (defender.z == 0 ? 140 : -160),
             y: defender.y + 80,
             z: defender.z,
-            time: (18 + 17) * frame
+            time: (11 + 17) * frame
         },{
             x: defender.x + (defender.z == 0 ? 40 : -10),
             y: defender.y + (defender.z == 0 ? -30 : -20),
-            time: (18 + 27) * frame
+            time: (11 + 27) * frame
         },"linear","fade",{imageRendering: "pixelated", zIndex: 8})
 
 
@@ -1359,72 +1358,72 @@ BattleMoveAnims.meteormash = {
             x: defender.x + (defender.z == 0 ? 90 : -90),
             y: defender.y + 80,
             z: defender.z,
-            time: (18 + 28) * frame
+            time: (11 + 28) * frame
         },{
             x: defender.x + (defender.z == 0 ? -10 : 20),
             y: defender.y + (defender.z == 0 ? -30 : -20),
-            time: (18 + 40) * frame
+            time: (11 + 40) * frame
         },"linear","fade",{imageRendering: "pixelated", zIndex: 8})
 
 
         scene.showEffect("g3_fist",{
             x: defender.x, z: defender.z,
             y: defender.y + (defender.z == 0 ? 0 : 15), scale: 0.8,
-            time: (18 + 33)* frame
-        },{time: (18 + 34)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "-45deg"}).animate({opacity: 0}, 0)
+            time: (11 + 33)* frame
+        },{time: (11 + 34)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "-45deg"}).animate({opacity: 0}, 0)
         scene.showEffect("g3_fist",{
             x: defender.x, z: defender.z,
             y: defender.y + (defender.z == 0 ? 0 : 15), scale: 0.6,
-            time: (18 + 34)* frame
-        },{time: (18 + 36)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "-135deg"}).animate({opacity: 0}, 0)
+            time: (11 + 34)* frame
+        },{time: (11 + 36)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "-135deg"}).animate({opacity: 0}, 0)
         scene.showEffect("g3_fist",{
             x: defender.x, z: defender.z,
             y: defender.y + (defender.z == 0 ? 0 : 15), scale: 0.5,
-            time: (18 + 36)* frame
-        },{time: (18 + 37)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "135deg"}).animate({opacity: 0}, 0)
+            time: (11 + 36)* frame
+        },{time: (11 + 37)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "135deg"}).animate({opacity: 0}, 0)
         scene.showEffect("g3_fist",{
             x: defender.x, z: defender.z,
             y: defender.y + (defender.z == 0 ? 0 : 15), scale: 0.4,
-            time: (18 + 37)* frame
-        },{time: (18 + 38)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "45deg"}).animate({opacity: 0}, 0)
+            time: (11 + 37)* frame
+        },{time: (11 + 38)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "45deg"}).animate({opacity: 0}, 0)
         scene.showEffect("g3_fist",{
             x: defender.x, z: defender.z,
             y: defender.y + (defender.z == 0 ? 0 : 15), scale: 0.3,
-            time: (18 + 38)* frame
-        },{time: (18 + 39)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "0deg"}).animate({opacity: 0}, 0)
+            time: (11 + 38)* frame
+        },{time: (11 + 39)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "0deg"}).animate({opacity: 0}, 0)
         scene.showEffect("g3_fist",{
             x: defender.x, z: defender.z,
             y: defender.y + (defender.z == 0 ? 0 : 15), scale: 0.2,
-            time: (18 + 39)* frame
-        },{time: (18 + 40)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "-30deg"}).animate({opacity: 0}, 0)
+            time: (11 + 39)* frame
+        },{time: (11 + 40)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "-30deg"}).animate({opacity: 0}, 0)
         scene.showEffect("g3_fist",{
             x: defender.x, z: defender.z,
             y: defender.y + (defender.z == 0 ? 0 : 15), scale: 0.15,
-            time: (18 + 40)* frame
-        },{time: (18 + 41)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "75deg"}).animate({opacity: 0}, 0)
+            time: (11 + 40)* frame
+        },{time: (11 + 41)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "75deg"}).animate({opacity: 0}, 0)
         scene.showEffect("g3_fist",{
             x: defender.x, z: defender.z,
             y: defender.y + (defender.z == 0 ? 0 : 15), scale: 0.05,
-            time: (18 + 41)* frame
-        },{time: (18 + 42)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "115deg"}).animate({opacity: 0}, 0)
+            time: (11 + 41)* frame
+        },{time: (11 + 42)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8, rotate: "115deg"}).animate({opacity: 0}, 0)
 
         scene.showEffect("g3_impact",{
             x: defender.x, z: defender.z,
             y: defender.y + (defender.z == 0 ? 0 : 15),
-            time: (18 + 42)* frame
-        },{time: (18 + 50)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8}).animate({opacity: 0}, 0)
+            time: (11 + 42)* frame
+        },{time: (11 + 50)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8}).animate({opacity: 0}, 0)
         scene.showEffect("g3_impact",{
             x: defender.x, z: defender.z,
             y: defender.y + (defender.z == 0 ? 0 : 15),
-            time: (18 + 42)* frame
-        },{time: (18 + 50)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8}).animate({opacity: 0}, 0)
+            time: (11 + 42)* frame
+        },{time: (11 + 50)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8}).animate({opacity: 0}, 0)
         scene.showEffect("g3_fist",{
             x: defender.x, z: defender.z,
             y: defender.y + (defender.z == 0 ? 0 : 15),
-            time: (18 + 50)* frame
-        },{time: (18 + 61)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8}).animate({opacity: 0}, 0)
+            time: (11 + 50)* frame
+        },{time: (11 + 61)* frame}, "", "", {imageRendering: "pixelated", zIndex: 8}).animate({opacity: 0}, 0)
 
-        defender.delay((18 + 42) * frame)
+        defender.delay((11 + 42) * frame)
         defender.anim({x: defender.x + 10, time: 2 * frame})
         defender.anim({x: defender.x - 10, time: 3 * frame})
         defender.anim({x: defender.x + 10, time: 1 * frame})
@@ -1690,7 +1689,7 @@ function toxicBubbleAnim (scene,x,y,z,frame,delay){
 
 BattleMoveAnims.toxic = {
     anim(scene, [attacker, defender]) {
-        if (!defender.$el) return //if it misses
+
         var xs = [-25, 0, -10, 20, -25, 10, -10, 25]
         for (var i = 0; i<xs.length; i++) {
             toxicPuddleAnim(scene,defender.x + xs[i], defender.y - 20,defender.z,frame, 1 + 8*i)
@@ -1747,6 +1746,7 @@ BattleEffects.g3_roard2 = {
 
 BattleMoveAnims.roar = {
     anim(scene,[attacker,defender]) {
+        BattleSound.playEffect(attacker.cryurl)
         var num = ["2","1","2","2","1","2"]
         for (var t=0;t<2;t++){
         for (var i = 0; i<num.length;i++){
@@ -2010,6 +2010,7 @@ BattleMoveAnims.hydropump = {
             time: 37 * frame,
             opacity: 0.5
         },{time: 45 * frame},"","",{imageRendering: "pixelated", zIndex: defender.z==0?8:3}).animate({opacity: 0},0)
+        scene.wait(60 * frame)
     }
 }
 
@@ -2159,7 +2160,7 @@ BattleMoveAnims.recover = {
             attacker2.delay(2 * frame).anim({opacity: 0.8, time: 6 * frame}).delay(2*frame).anim({opacity: 0, time: 4 * frame}).delay(4 * frame)
         }
 
-        healEffect(scene,attacker,55)
+        // healEffect(scene,attacker,55)
     }
 
 }
@@ -2296,7 +2297,7 @@ BattleMoveAnims.softboiled = {
         blue.animate({opacity: 0.5},{delay: 63 * frame, duration: 0 * frame, fill: "forwards"})
         blue.animate({opacity: 0},{delay: 64 * frame, duration: 13 * frame, fill: "forwards"})
 
-        healEffect(scene,attacker,100)
+        // healEffect(scene,attacker,100)
     }
 }
 
@@ -2306,7 +2307,7 @@ BattleMoveAnims.slackoff = {
         for (var t=0;t<4;t++) attacker.anim({yscale: 0.8, xscale: 1.1,y: attacker.y - 10,x: attacker.x + 5,time: frame}).anim({yscale: 0.8, xscale: 1.1,y: attacker.y - 10,x: attacker.x ,time: frame})
         attacker.anim({yscale: 1, xscale: 1, time: 8 * frame})
         
-        healEffect(scene,attacker,26)
+        // healEffect(scene,attacker,26)
     }
 }
 
@@ -2701,6 +2702,7 @@ function chargeBit(scene,x,y,z,frame,t0){
 BattleMoveAnims.focuspunchcharge = {
     anim(scene,[attacker]){
         if (attacker.isSubActive) return
+        BattleSound.customSound(sourceURL + "fx/sfx/others_focuspunch_charge.mp3", 33/frame)
         for (var t = 0;t<3;t++){
             chargeBit(scene,attacker.x - 15, attacker.y - 30, attacker.z, frame, 0 + 16 * t)
             chargeBit(scene,attacker.x + 10, attacker.y - 40, attacker.z, frame, 3 + 16 * t)
@@ -2827,7 +2829,7 @@ BattleMoveAnims.batonpass = {
         tintFilter.style.background = "pink"
         tintFilter.animate({opacity: 0.7},{duration: 7 * frame, delay: 4*frame , fill: "forwards"})
         tintFilter.animate({opacity: 0},{duration: 7 * frame, delay: 11*frame , fill: "forwards"})
-        scene.wait(18 * frame)
+        scene.wait(30 * frame)
     }
 }
 
@@ -2963,9 +2965,10 @@ BattleMoveAnims.rapidspin = {
         }
 
         for (var i = 1; i<11; i++) {
-            attacker.$el[0].animate({clipPath: `rect(${85-10*i}% 100% 100% 0%)`}, {duration: 0, delay: (28+i) * frame, fill: 'forwards'})
-            attacker.$el[0].animate({clipPath: `rect(${105-10*i}% 100% 100% 0%)`}, {duration: 0, delay: (29+i)*frame, fill: 'forwards'})
+            attacker.$el[0].animate({clipPath: `rect(${85-10*i}% 100% 100% 0%)`}, {duration: 0, delay: (38+i) * frame, fill: 'forwards'})
+            attacker.$el[0].animate({clipPath: `rect(${105-10*i}% 100% 100% 0%)`}, {duration: 0, delay: (39+i)*frame, fill: 'forwards'})
         }
+        scene.wait(60*frame)
     }
 }
 
@@ -3004,7 +3007,7 @@ BattleMoveAnims.dragondance = {
         }
 
         const startTime = performance.now();
-        const maxTime = 40
+        const maxTime = 70
         var a = 0
 
         function tick(now){
@@ -3052,7 +3055,7 @@ BattleMoveAnims.dragondance = {
             else attacker.$el[0].style.filter = "none"
         }
         requestAnimationFrame(tick)
-        scene.wait(maxTime*frame)
+        scene.wait(70*frame)
     }
 }
 
@@ -3166,7 +3169,7 @@ BattleMoveAnims.bodyslam = {
         attacker.delay(28 * frame).anim({x: attacker.x, time: 3 * frame})
         defender.delay(11 * frame).anim({x: defender.x, time: 3 * frame})
 
-        scene.wait(30 * frame)
+        scene.wait(45 * frame)
     }
 }
 
@@ -3219,6 +3222,7 @@ BattleMoveAnims.leechseed = {
 }
 BattleOtherAnims.leech = {
     anim(scene,[attacker,defender]){
+        BattleSound.customSound(sourceURL + "fx/sfx/others_leechseed_drain.mp3", 33/frame)   
         orbs = [
             {t0: 25, t1: 37, A: 20, theta: 270},
             {t0: 28, t1: 41, A: 30, theta: 130},
@@ -3250,6 +3254,7 @@ BattleOtherAnims.leech = {
         for (var i =0;i<3;i++) defender.anim({y: defender.y-5,time: frame}).anim({y: defender.y,time: frame})
 
         healEffect(scene,attacker,70)
+        playHealEffect = false
         scene.wait(120 * frame)
     }
 }
@@ -3348,6 +3353,7 @@ BattleMoveAnims.gigadrain = {
         defender.delay(18 * frame).anim({y: defender.y-5,time: frame}).anim({y: defender.y,time: frame}).anim({y: defender.y-5,time: frame}).anim({y: defender.y,time: frame})
 
         healEffect(scene,attacker,70)
+        playHealEffect = false
         scene.wait(120 * frame)
     }
 }
@@ -3634,7 +3640,7 @@ function sparkle(scene,x,y,z,t0){
 
 BattleMoveAnims.wish = {
     anim(scene, [attacker]){
-        scene.backgroundEffect('black',108 * frame, 0.6, 10 * frame)
+        scene.backgroundEffect('black',70 * frame, 0.6, 10 * frame)
 
         scene.showEffect("g3_star1",{
             x: 250,
@@ -3644,20 +3650,22 @@ BattleMoveAnims.wish = {
         },{
             x: - 100,
             y: 20,
-            time: 39 * frame
+            time: 38 * frame
         },"linear","",{imageRendering: "pixelated", zIndex: 8}).animate({opacity: 0},0)
 
-        sparkle(scene, attacker.x - 15, attacker.y + (attacker.z==200?15:0) + 10, attacker.z, 70)
-        sparkle(scene, attacker.x + 15, attacker.y + (attacker.z==200?15:0) + 10, attacker.z, 75)
-        scene.wait(120 * frame)
+        sparkle(scene, attacker.x - 15, attacker.y + (attacker.z==200?15:0) + 10, attacker.z, 45)
+        sparkle(scene, attacker.x + 15, attacker.y + (attacker.z==200?15:0) + 10, attacker.z, 50)
+        scene.wait(90 * frame)
     },
 
     residualAnim(scene, [attacker]) {
         console.log(attacker)
+        BattleSound.customSound(sourceURL + "fx/sfx/others_wish_heal.mp3", 33/frame)   
         scene.backgroundEffect('black',70 * frame, 0.6, 10 * frame)
         sparkle(scene, attacker.x - 15, attacker.y + (attacker.z==200?15:0) + 10, attacker.z, 10)
         sparkle(scene, attacker.x + 15, attacker.y + (attacker.z==200?15:0) + 10, attacker.z, 15)
         healEffect(scene,attacker, 45)
+        playHealEffect = false
         scene.wait(80 * frame)
     }
 }

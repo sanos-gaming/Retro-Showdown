@@ -1,7 +1,7 @@
 {
-  "name": "Test_extension",
-  "description": "Test",
-  "version": "0.1",
+  "name": "Retro Showdown",
+  "description": "An extension that brings back the in-game battle animations from generation 3 right into pokemon showdown! Still in early release.",
+  "version": "0.2",
   "manifest_version": 3,
   "action": {
     "default_icon": "ur_mom.png"
@@ -17,6 +17,8 @@
                     "fx/*.gif",
                     "fx/moves/*.png",
                     "fx/moves/*.gif",
+                    "fx/sfx/*.mp3",
+                    "fx/sfx/moves/*.mp3",
                     "scripts/test2.js",
                     "scripts/animations.js",
                     "scripts/move-anim.js",

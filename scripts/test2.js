@@ -136,7 +136,7 @@ if (HEALTHBARRESET){
     }
 }
 
-PokemonSprite.prototype.updateStatbar = function(pokemon){
+PokemonSprite.prototype.updateStatbar = function(pokemon, anyway = false){
     if (!this.scene.animating) return;
         if (!pokemon.isActive()) {
             if (this.$statbar) this.$statbar.hide();
@@ -154,11 +154,13 @@ PokemonSprite.prototype.updateStatbar = function(pokemon){
             let w = Math.round((pokemon.hp / pokemon.maxhp) * 48 ) * $hp[0].dataset.pixWidth
             if (pokemon.hp == pokemon.maxhp) w = $hp[0].dataset.maxWidth
 
-            $hp[0].style.width = String(w)+"px"
-            if (hpcolor === 'g') $hp[0].style.backgroundImage="url("+sourceURL+"fx/healthbar-g.png)"
-            else if (hpcolor === 'y') $hp[0].style.backgroundImage="url("+sourceURL+"fx/healthbar-y.png)"
-            else $hp[0].style.backgroundImage="url("+sourceURL+"fx/healthbar-r.png)"
-            this.updateHPText(pokemon);
+            if (!($hp.is(':animated') || $hp.queue("fx").length>0) || anyway) {                
+                $hp[0].style.width = String(w)+"px"
+                if (hpcolor === 'g') $hp.css("backgroundImage","url("+sourceURL+"fx/healthbar-g.png)")
+                else if (hpcolor === 'y') $hp.css("backgroundImage","url("+sourceURL+"fx/healthbar-y.png)")
+                else $hp[0].style.backgroundImage="url("+sourceURL+"fx/healthbar-r.png)"
+                this.updateHPText(pokemon);
+            }
         }
 
         
@@ -403,16 +405,24 @@ if (SEEKTURN){
     Battle.prototype.seekTurn = function (turn){
         console.log(this.scene.$fx)
         this.scene.$bg[0].style.filter = "none"
+        playHealEffect = true
+        playDmgEffect = true
 
         SEEKTURN.apply(this, arguments)
     }
 }
+let playHealEffect = true
+let playDmgEffect = true
 BattleScene.prototype.startAnimations = function() {
     this.$fx.empty();
     this.$bgEffect.empty();
     this.activeAnimations = $();
     this.timeOffset = 0;
     this.minDelay = 0;
+    Object.values(BattleSound.atkCache).forEach(sound=>{
+        sound.pause()
+        sound.currentTime = 0;
+    })
 }
 
 
@@ -458,19 +468,33 @@ BattleScene.prototype.message = function (message) {
     this.messagebarOpen = true;
 }
 
-BattleSound.externalSound = function (url){
-    return
-    console.log(this)
+RUNMOVEANIM = undefined
+try {RUNMOVEANIM = BattleScene.prototype.runMoveAnim} catch{console.error("runMoveAnim not found!")}
+if (RUNMOVEANIM){
+    BattleScene.prototype.runMoveAnim = function(moveid, participants) {
+        if (!this.animating) return;
+        BattleSound.customSound(`${sourceURL}fx/sfx/moves/${moveid}.mp3`, 33/frame)
+        RUNMOVEANIM.apply(this,arguments)
+    }
+
+}
+BattleSound.atkCache = {}
+BattleSound.customSound = function (url, speed = 1){
     if (!this.effectVolume || this.muted) return;
     if (!window.HTMLAudioElement) return;
-    if (this.soundCache[url]) {this.soundCache[url].play();return}
+    if (this.atkCache[url]) {
+        this.atkCache[url].playbackRate = speed
+        this.atkCache[url].play()
+        return
+    }
     try {
         const sound = document.createElement('audio');
         sound.src = url;
         sound.volume = this.effectVolume / 100;
-        this.soundCache[url] = sound;
+        sound.playbackRate = speed
+        this.atkCache[url] = sound;
         sound.play()
-    } catch {console.log("NO SOUND")}
+    } catch(e) {console.log("NO SOUND because" + e)}
 }
 
 Battle.prototype.onResize = () => {

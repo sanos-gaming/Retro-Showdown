@@ -67,10 +67,14 @@ In this section, I list all the files normaly present in this directory and expl
 ├── [**custom_style.css**](custom_style.css) : This file contains the custom css used by the extension.  
 ├── [**image_sizes.json**](image_sizes.json) : This file is a json that, for every relevant sprite used by showdown, stores its dimensions. This is necessary because wheras each pokemon sprite has a different size, all pokemon sprites are stored with the same image dimensions (96x96 px), with the sprites being framed by different amount of transparent pixels. Having access to the proportions of the sprites allows more fine placements. This file is loaded in [animations.js](scripts/animations.js)  
 
-└── [**fx**](fx/) : this folder contains all the visuals for the various effects added by the extension. The folder itself contains visuals not directly tied to attacks, such as battle backgrounds and the healthbars sprites.  
+└── [**fx**](fx/) : this folder contains all the effects for the various effects added by the extension. The folder itself contains visuals not directly tied to attacks, such as battle backgrounds and the healthbars sprites.  
 &emsp;&emsp;├── **---.png/.gif**  
 &emsp;&emsp;└── [**moves**](fx/moves/) : this folder contains visuals used in attack effects. All sprites here are stored in BattleEffects.  
 &emsp;&emsp;&emsp;&emsp;├──  **---.png/.gif**  
+&emsp;&emsp;└── [**sfx**](fx/sfx/) : this folder contains the sound effects used by the extension. The folder itself contains sound effects not directly tied to an attack.  
+&emsp;&emsp;&emsp;&emsp;├──  **---.mp3**  
+&emsp;&emsp;&emsp;&emsp;└── [**moves**](fx/sfx/moves) : this folder contains the sound effects used by attacks, named in the same way that in the code.  
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;├──  **---.mp3** 
 
 ## Credits
 All the code was written and tested by me.  

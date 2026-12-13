@@ -20,6 +20,7 @@ o - rotate for showeffect canot be animated
 o - backgrounds break at lower resolutions
 o - still problems with sub - at least calm mind
 o - mega, tera problems (anim transform?)
+o - Substitute sound is all over the place
 
 laggy animations:
 o - hidden power
@@ -29,11 +30,11 @@ ANIM LIST :
 x - Switch In
 x - Switch Out
 x - Faint
-x - Burn
+X - Burn
 ~ - Sleep (same as rest)
-x - Para
+X - Para
 o - Freeze
-x - Poisoned
+X - Poisoned
 x - Heal
 o - Confused
 c - Ability Message
@@ -42,59 +43,59 @@ x - Damage Indicator
 o - Weather
 
 
-MOVE LIST : (o : todo, x : animation done, X : all done, ~mostly done but some small details where skipped)
-x - Earthquake
-x - Hidden power
-~ - Thunderbolt (missing sparkles during the orb part)
-x - Spikes
-x - Rock Slide
-x - Ice Beam
-~ - Surf (the surf sprite should be animated)
-x - Toxic
-x - Protect
-x - Calm mind
-x - Roar
-x - Explosion
-~ - Meteor Mash (missing the blinking stars in the big star trail)
-x - Thunder Wave
-x - Hydro Pump
-x - Psychic
-x - Soft Boiled
-x - Subsitute
-~ - Dragon Dance (looks ugly)
-x - Focus Punch
-x - Rapid Spin
-x - Seismic Toss
-~ - Fire Blast (wrong angles in the final blast)
-x - Baton Pass
-x - Recover
-~ - Wish (same as meteor mash, more noticable here)
-x - Brick Break
-x - Leech Seed
-~ - Will o Wisp (far from perfect, zindex problems in the fire part, https://youtu.be/7jGhMtIlZqU?t=483)
-~ - Rest (the Z should slightly rotate, impossible with jquery)
-x - Body Slam
-x - Fire Punch
-x - Crunch
-x - Ice Punch
-x - Giga Drain
-x - Drill Peck
-x - Double Edge
-x - Flamethrower
+MOVE LIST : (o : todo, x : animation done, X : all done, ~mostly done but some small details where skipped, X~ prev one but sound is done)
+X - Earthquake
+X - Hidden power
+X~ - Thunderbolt (missing sparkles during the orb part)
+X - Spikes
+X - Rock Slide
+X - Ice Beam
+X~ - Surf (the surf sprite should be animated)
+X - Toxic
+X - Protect
+X - Calm mind
+X - Roar
+X - Explosion
+X~ - Meteor Mash (missing the blinking stars in the big star trail)
+X - Thunder Wave
+X - Hydro Pump
+X - Psychic
+X - Soft Boiled
+X - Substitute
+X~ - Dragon Dance (looks ugly)
+X - Focus Punch
+X - Rapid Spin
+X - Seismic Toss
+X~ - Fire Blast (wrong angles in the final blast)
+X - Baton Pass
+X - Recover
+X~ - Wish (same as meteor mash, more noticable here)
+X - Brick Break
+X - Leech Seed
+X~ - Will o Wisp (far from perfect, zindex problems in the fire part, https://youtu.be/7jGhMtIlZqU?t=483)
+X~ - Rest (the Z should slightly rotate, impossible with jquery)
+X - Body Slam
+X - Fire Punch
+X - Crunch
+X - Ice Punch
+X - Giga Drain
+X - Drill Peck
+X - Double Edge
+X - Flamethrower
 o - Knock Off https://youtu.be/ApEqeUUuOOk?t=597s
 x - Slack off
 o - Thunder
-~ - Shadow Ball (the ball has to turn, ugly)
-o - Dragon Claw
+X~ - Shadow Ball (the ball has to turn, ugly)
+X - Dragon Claw
 o - Swords Dance
 o - Extreme Speed
-x - Self Destruct
+X - Self Destruct
 o - Superpower
 ~ - Curse (missing the special stats change effect + ugly)
 o - Refresh
 o - Sleep Talk
 o - Hyper Beam
-x - Pursuit
+X - Pursuit
 o - Heal Bell
 o - Return
 o - Thief
