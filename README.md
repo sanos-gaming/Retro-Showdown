@@ -48,7 +48,6 @@ If you want to disable the extension for a specific battle, you will have to go 
 ### Planned improvements
 * I plan on animating every attack in the top 100 of usage across all smogon tiers **that are present in gen 3**. Since I am not an artist, I only recreate animations from the games. The list of planned attacks is available in the [to do file](todo.txt).
 * I would like to implement the text effects and police of gen 3.
-* Depending of technical criterias, I may add all the sound effects from the game.
 * Fun stuff, like begining of battle animations (with a toggle for an "important battle" with a special animation???) and pokemon entry animations.
 
 * In the long run, I would like to do the same for gens 4 and 5, and maybe even 1 and 2. How long this will take is to be seen. (gen 5 is next tho)
