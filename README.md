@@ -93,6 +93,8 @@ Huge thanks also to the developpers of [HexManiacAdvance](https://github.com/hav
 Another huge thank to the contributors of https://pokepedia.fr and of https://bulbapedia.bulbagarden.net for sharing very high quality gifs of every attack. This made it soooo easy to recreate animations frame by frame, I dont think this project would have been possible without their contributions.  
 For spliting the gifs into frames, I used https://ezgif.com/split which not only worked but also provided frame counters to make recreating the animations much easier.
 
+Huge shoutouts to the unknown author of [this page](https://downloads.khinsider.com/game-soundtracks/album/pokemon-sfx-gen-3-attack-moves-rse-fr-lg) for publishing all the battle sound effects.
+
 Lastly, I would like to thank the [pret group](https://pret.github.io/) for their work on the [decompilation of pokemon emerald](https://github.com/pret/pokeemerald) which includes an explicit c script for every attack. Due to my lack of familiarity with C I ended up rarely using these scripts but they where very usefull for the most complex animations.  
 ~~Also I imagine that with a bit of work one could ask an AI to transcipt these animation script into PS animations...~~
 
